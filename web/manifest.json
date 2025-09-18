@@ -1,11 +1,11 @@
 {
-    "name": "eco_x",
-    "short_name": "eco_x",
+    "name": "EcoX",
+    "short_name": "EcoX",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "EcoX - CO readings and alarms from EcoX monitors",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
