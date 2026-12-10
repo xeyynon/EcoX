@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Reads readings from Firestore (live mode). Declared explicitly, not left to library merges. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="eco_x"
+        android:label="EcoX"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

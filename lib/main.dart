@@ -1,31 +1,29 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'theme/app_theme.dart';
-import 'routes/app_routes.dart';
-import 'pages//login/login_page.dart';
-import 'pages/dashboard/dashboard_page.dart';
-import 'pages/live_data/live_data_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'app/app.dart';
+import 'core/data/providers.dart';
+import 'firebase_options.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'EcoX',
-      initialRoute: AppRoutes.login, // Start with login
-      routes: {
-        AppRoutes.login: (context) => const LoginPage(),
-        AppRoutes.dashboard: (context) => const DashboardPage(),
-        AppRoutes.liveData: (context) => const LiveDataPage(), 
-        // AppRoutes.analytics: (context) => const Placeholder(),
-        // AppRoutes.alerts: (context) => const Placeholder(),
-        // AppRoutes.settings: (context) => const Placeholder(),
-      },
-    );
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  var firebaseReady = false;
+  String? firebaseError;
+  try {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    firebaseReady = true;
+  } catch (e) {
+    // Live mode then explains why it is off; the simulation still works.
+    firebaseError = e is FirebaseException ? (e.message ?? e.code) : e.toString();
   }
+  runApp(ProviderScope(
+    // No silent automatic retries: errors are shown with a "Try again" button.
+    retry: (_, _) => null,
+    overrides: [
+      firebaseReadyProvider.overrideWithValue(firebaseReady),
+      firebaseErrorProvider.overrideWithValue(firebaseError),
+    ],
+    child: const EcoxApp(),
+  ));
 }
